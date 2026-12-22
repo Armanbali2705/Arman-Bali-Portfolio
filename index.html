@@ -112,6 +112,17 @@
     .project { display: flex; flex-direction: column; min-height: 245px; }
     .project-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
     .project-index { color: var(--accent-2); font: 500 .75rem "DM Mono", monospace; }
+    .project-status {
+      display: inline-flex; align-items: center; width: fit-content;
+      border: 1px solid rgba(110,231,210,.25); color: var(--accent-2);
+      background: rgba(110,231,210,.07); border-radius: 999px;
+      padding: 4px 9px; font: 500 .68rem "DM Mono", monospace;
+      white-space: nowrap;
+    }
+    .project-status.wip {
+      color: #f4c77b; border-color: rgba(244,199,123,.28);
+      background: rgba(244,199,123,.07);
+    }
     .project p { margin: 10px 0 20px; }
     .project .tags { margin-top: auto; }
     .project-link {
@@ -270,75 +281,96 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">04 / Selected work</p><h2>Projects I've built</h2></div>
-          <p class="section-note">A selection of application development and technical projects. Visit GitHub for source code and updates.</p>
+          <p class="section-note">Seven projects across backend engineering, real-time applications, AI agents, and frontend development. Work in progress is labelled clearly.</p>
         </div>
         <div class="projects">
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 01</span><span class="project-index">BACKEND</span></div>
-            <h3>Employee Workflow Engine</h3>
+            <div class="project-top"><span class="project-index">PROJECT 01 · BACKEND</span><span class="project-status wip">In development</span></div>
+            <h3>Employee Workflow Automation Engine</h3>
             <p>
-              A Java backend project for managing employee workflows and task assignment.
-              Focuses on REST API design, business rules, persistence, and role-based access
-              control for administrative actions.
+              A Spring Boot backend for automating employee workflows such as onboarding.
+              Includes reusable workflow templates, task generation and assignment, JWT
+              authentication, role-based access, notifications, and scheduled deadline
+              reminders. Audit and lifecycle features are still being verified.
             </p>
-            <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">MySQL</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Find it on GitHub ↗</a>
+            <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">JWT</span><span class="tag">MySQL</span><span class="tag">Quartz</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/employee-workflow-engine" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
           </article>
 
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 02</span><span class="project-index">FULL STACK</span></div>
+            <div class="project-top"><span class="project-index">PROJECT 02 · FULL STACK</span><span class="project-status wip">In development</span></div>
             <h3>PatternForge</h3>
             <p>
-              An AI-assisted DSA learning platform designed around problem practice,
-              learning paths, and a knowledge graph. The application is being developed
-              with a modern TypeScript frontend and a Java backend.
+              An in-progress DSA learning platform focused on helping developers understand
+              problem-solving patterns, practise problems, and track learning progress.
+              The current foundation includes a React and TypeScript interface with a Java
+              and Spring Boot backend under development.
             </p>
-            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Find it on GitHub ↗</a>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/PatternForge" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
           </article>
 
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 03</span><span class="project-index">COMPUTER VISION</span></div>
-            <h3>Automatic Edge Detection System</h3>
+            <div class="project-top"><span class="project-index">PROJECT 03 · AI / 3D NAVIGATION</span><span class="project-status">Implemented prototype</span></div>
+            <h3>Autonomous 3D Navigation AI Agent</h3>
             <p>
-              A computer-vision research project exploring real-time edge detection in
-              challenging video environments using image-processing techniques.
+              An LLM-powered drone navigation agent that interprets natural-language requests,
+              generates candidate 3D routes, validates them against obstacle and clearance
+              constraints using deterministic Python tools, and ranks valid routes. Supports
+              OpenAI-compatible providers and local Ollama models.
             </p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Canny Edge Detection</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Find it on GitHub ↗</a>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">Ollama</span><span class="tag">3D Geometry</span><span class="tag">Route Validation</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/vavetek-navigation-agent" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
           </article>
 
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 04</span><span class="project-index">DESKTOP GAME</span></div>
-            <h3>Flappy Bird</h3>
+            <div class="project-top"><span class="project-index">PROJECT 04 · REAL-TIME WEB APP</span><span class="project-status">Built</span></div>
+            <h3>Real-Time Chat Application</h3>
             <p>
-              A JavaFX arcade game featuring game-loop logic, collision detection,
-              animations, responsive controls, and score tracking.
+              A full-stack messaging platform with one-to-one and group chats, live presence,
+              typing indicators, read receipts, and file sharing. Also includes topic-based
+              communities with posts, threaded replies, and voting, backed by JWT-secured
+              HTTP and WebSocket connections.
             </p>
-            <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">OOP</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Find it on GitHub ↗</a>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Socket.IO</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Vanilla JavaScript</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/real-time_chat-app" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
           </article>
 
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 05</span><span class="project-index">WEB DEVELOPMENT</span></div>
-            <h3>Weather Web App</h3>
+            <div class="project-top"><span class="project-index">PROJECT 05 · DESKTOP GAME</span><span class="project-status">Built</span></div>
+            <h3>Flappy Bird — JavaFX</h3>
             <p>
-              A web application built to present weather information through a simple,
-              accessible interface and API-driven data.
+              A JavaFX recreation of the classic arcade game with an AnimationTimer game loop,
+              gravity-based movement, keyboard controls, animated sprites, randomly generated
+              pipes, collision detection, score tracking, and sound effects.
             </p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">API Integration</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Find it on GitHub ↗</a>
+            <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">AnimationTimer</span><span class="tag">Java Sound API</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/Arman-Flappy-Bird_JavaFX" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
           </article>
 
           <article class="panel project">
-            <div class="project-top"><span class="project-index">PROJECT 06</span><span class="project-index">AI / CLOUD</span></div>
-            <h3>AI Agent &amp; BigQuery Labs</h3>
+            <div class="project-top"><span class="project-index">PROJECT 06 · FRONTEND</span><span class="project-status">Built</span></div>
+            <h3>Amazon Clone</h3>
             <p>
-              Hands-on work exploring LLM-powered agents and cloud-based data workflows,
-              including agent development and evaluation in Google Cloud learning labs.
+              A multi-page e-commerce frontend recreation with a product listing interface,
+              shopping cart and checkout flow, order history, and package tracking pages.
+              Built with modular JavaScript, reusable CSS styles, and responsive layouts.
             </p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">AI Agents</span><span class="tag">BigQuery</span></div>
-            <a class="project-link" href="https://github.com/Armanbali2705" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/amazon-clone" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+          </article>
+
+          <article class="panel project">
+            <div class="project-top"><span class="project-index">PROJECT 07 · PERSONAL WEBSITE</span><span class="project-status">Live</span></div>
+            <h3>Personal Portfolio</h3>
+            <p>
+              A responsive personal website presenting my background, technical skills,
+              professional experience, and selected software projects. Built as a lightweight
+              static site and published with GitHub Pages.
+            </p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+            <a class="project-link" href="https://github.com/Armanbali2705/Arman-Bali-Portfolio" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+            <a class="project-link" href="https://armanbali2705.github.io/Arman-Bali-Portfolio/" target="_blank" rel="noopener noreferrer">Visit live portfolio ↗</a>
           </article>
         </div>
       </div>
